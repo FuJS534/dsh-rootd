@@ -1,0 +1,24 @@
+#!/sbin/sh
+# 通用安装器：Magisk / KernelSU / APatch 都能跑
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+TMPDIR=${TMPDIR:-/dev/tmp}
+rm -rf "$TMPDIR"
+mkdir -p "$TMPDIR"
+UNZIP=unzip
+command -v unzip >/dev/null 2>&1 || UNZIP="busybox unzip"
+$UNZIP -o "$ZIPFILE" -x 'META-INF/*' -d "$TMPDIR" >/dev/null 2>&1 || {
+  echo "解压失败：$ZIPFILE" >&2
+  exit 1
+}
+MODID=$(grep '^id=' "$TMPDIR/module.prop" | head -1 | cut -d= -f2)
+TARGET=/data/adb/modules/$MODID
+rm -rf "$TARGET"
+mkdir -p "$TARGET"
+cp -af "$TMPDIR"/. "$TARGET"/
+chmod 700 "$TARGET/rootd-daemon"
+chmod 755 "$TARGET/service.sh" "$TARGET/post-fs-data.sh"
+rm -rf "$TMPDIR"
+echo "dsh-rootd 模块已安装到 $TARGET，重启后守护自动启动。"
+exit 0

@@ -1,0 +1,97 @@
+{
+  "name": "local-rootd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "dsh-rootd · 内核级 Root 通道：真机 hostRoot 授权 + 引擎侧令牌校验 / 审计 / 看护",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "Root 通道", "en": "Root channel" },
+    "icon": "terminal",
+    "capabilities": ["host-root"],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "rootd-open",
+          "label": { "zh": "Root 通道", "en": "Root" },
+          "icon": "terminal"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "rootd-status",
+          "icon": "terminal",
+          "text": "ROOT",
+          "panel": "rootd-home"
+        }
+      ],
+      "panels": [
+        {
+          "id": "rootd-home",
+          "title": "ROOT CORE",
+          "icon": "terminal",
+          "placement": ["session.tab", "features", "plugin"]
+        },
+        {
+          "id": "rootd-diag",
+          "title": { "zh": "诊断与修复", "en": "Diagnose" },
+          "icon": "wrench",
+          "placement": ["features", "plugin"]
+        },
+        {
+          "id": "rootd-settings",
+          "title": { "zh": "通道设置", "en": "Channel settings" },
+          "icon": "settings",
+          "placement": ["plugin"]
+        }
+      ],
+      "settings.items": [
+        {
+          "id": "rootd-panel",
+          "group": "host",
+          "kind": "panel",
+          "label": { "zh": "Root 通道", "en": "Root channel" },
+          "subtitle": { "zh": "状态、执行次数与最近活动", "en": "Status, calls and recent activity" },
+          "icon": "terminal",
+          "panel": "rootd-home"
+        },
+        {
+          "id": "rootd-verify-item",
+          "group": "host",
+          "kind": "action",
+          "label": { "zh": "诊断与修复", "en": "Diagnose" },
+          "subtitle": { "zh": "验证通道、自检修复、纯净重装", "en": "Verify, repair, clean reinstall" },
+          "icon": "wrench",
+          "effect": { "type": "open", "page": "panel:rootd-diag" }
+        },
+        {
+          "id": "rootd-settings-item",
+          "group": "host",
+          "kind": "panel",
+          "label": { "zh": "通道设置", "en": "Channel settings" },
+          "subtitle": { "zh": "模式、授权与终端入口", "en": "Mode, authorization, terminal" },
+          "icon": "settings",
+          "panel": "rootd-settings"
+        }
+      ],
+      "quickPanel.entries": [
+        {
+          "id": "rootd-quick",
+          "label": { "zh": "Root 通道", "en": "Root channel" },
+          "subtitle": { "zh": "uid · 执行次数 · 诊断", "en": "uid · calls · diagnose" },
+          "icon": "terminal",
+          "panel": "rootd-home"
+        }
+      ]
+    }
+  }
+}
