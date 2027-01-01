@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.tmp
+.DS_Store
+backup/
+token.key
+rootd.token
+daemon.token
+state.json
+state.json.bak-*
